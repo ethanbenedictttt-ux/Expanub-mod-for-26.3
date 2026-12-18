@@ -3,7 +3,8 @@
   "package": "com.yourname.expantacoords.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "EntityPositionMixin"
+    "WorldBorderUnclampMixin",
+    "MovementUnclampMixin"
   ],
   "injectors": {
     "defaultRequire": 1
