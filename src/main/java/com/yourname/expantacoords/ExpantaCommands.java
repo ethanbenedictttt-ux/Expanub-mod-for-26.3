@@ -17,7 +17,7 @@ public class ExpantaCommands {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("tpexp")
-            .requires(src -> src.hasPermission(2))
+            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
             .then(Commands.argument("x", StringArgumentType.string())
                 .then(Commands.argument("z", StringArgumentType.string())
                     .executes(ctx -> {
@@ -25,9 +25,9 @@ public class ExpantaCommands {
                         ExpantaNum x = ExpantaNum.parse(StringArgumentType.getString(ctx, "x"));
                         ExpantaNum z = ExpantaNum.parse(StringArgumentType.getString(ctx, "z"));
 
-                        PLAYER_COORDS.put(player.getUUID(), new ExpantaNum[]{x, z});
+                        PLAYER_COORDS.put(player.getUuid(), new ExpantaNum[]{x, z});
 
-                        player.teleportTo(player.serverLevel(), 0.5, player.getY(), 0.5, Set.of(), player.getYRot(), player.getXRot(), false);
+                        player.teleportTo(player.level(), 0.5, player.getY(), 0.5, Set.of(), player.getYRot(), player.getXRot(), false);
 
                         ctx.getSource().sendSuccess(() -> Component.literal(
                             "§a[ExpantaCoords] Teleported to X: §b" + x + " §a| Z: §b" + z
