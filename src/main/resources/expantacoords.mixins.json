@@ -4,7 +4,8 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "WorldBorderUnclampMixin",
-    "MovementUnclampMixin"
+    "MovementUnclampMixin",
+    "LevelBoundsUnclampMixin"
   ],
   "injectors": {
     "defaultRequire": 1
