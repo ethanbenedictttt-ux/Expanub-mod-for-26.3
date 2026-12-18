@@ -31,6 +31,7 @@ public class ExpantaCommands {
                         double realZ = z.toPhysicalDouble();
 
                         player.teleportTo(player.level(), realX, player.getY(), realZ, Set.of(), player.getYRot(), player.getXRot(), false);
+                        player.setPosRaw(realX, player.getY(), realZ);
 
                         ctx.getSource().sendSuccess(() -> Component.literal(
                             "§a[ExpantaCoords] Teleported to X: §b" + x + " §a(F3: §f" + realX + "§a) | Z: §b" + z
