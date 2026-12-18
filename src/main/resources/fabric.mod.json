@@ -10,6 +10,9 @@
       "com.yourname.expantacoords.ExpantaCoordsMod"
     ]
   },
+  "mixins": [
+    "expantacoords.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.19.0",
     "minecraft": "26.3",
