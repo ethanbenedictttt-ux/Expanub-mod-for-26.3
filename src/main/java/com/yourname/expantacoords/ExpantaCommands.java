@@ -27,10 +27,13 @@ public class ExpantaCommands {
 
                         PLAYER_COORDS.put(player.getUUID(), new ExpantaNum[]{x, z});
 
-                        player.teleportTo(player.level(), 0.5, player.getY(), 0.5, Set.of(), player.getYRot(), player.getXRot(), false);
+                        double realX = x.toPhysicalDouble();
+                        double realZ = z.toPhysicalDouble();
+
+                        player.teleportTo(player.level(), realX, player.getY(), realZ, Set.of(), player.getYRot(), player.getXRot(), false);
 
                         ctx.getSource().sendSuccess(() -> Component.literal(
-                            "§a[ExpantaCoords] Teleported to X: §b" + x + " §a| Z: §b" + z
+                            "§a[ExpantaCoords] Teleported to X: §b" + x + " §a(F3: §f" + realX + "§a) | Z: §b" + z
                         ), false);
                         return 1;
                     }))));
