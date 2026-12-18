@@ -3,7 +3,6 @@ name: Build Fabric Mod (26.3)
 on:
   push:
     branches: [ main, master ]
-    tags: [ 'v*' ]
   workflow_dispatch:
 
 permissions:
@@ -31,19 +30,12 @@ jobs:
       - name: Build Mod JAR
         run: gradle build --no-daemon
 
-      - name: Upload compiled JAR artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ExpantaCoords-26.3-Jar
-          path: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
-            !build/libs/*-dev.jar
-
-      - name: Attach JAR to GitHub Release (on tag push)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publish Raw JAR to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: latest
+          name: Latest Build
+          make_latest: true
           files: |
             build/libs/*.jar
             !build/libs/*-sources.jar
