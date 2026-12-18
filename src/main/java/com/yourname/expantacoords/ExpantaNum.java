@@ -110,6 +110,19 @@ public class ExpantaNum implements Comparable<ExpantaNum> {
         array.add(new double[]{arrows, count});
     }
 
+    public double toPhysicalDouble() {
+        if (sign == 0) return 0.0;
+        double[] top = array.get(array.size() - 1);
+        double[] base = array.get(0);
+        if (array.size() == 1 && top[0] == 0) {
+            return sign * top[1];
+        }
+        if (top[0] == 1 && top[1] == 1 && base[1] <= 300.0) {
+            return sign * Math.pow(10.0, base[1]);
+        }
+        return sign * 1.0e300;
+    }
+
     public long toChunkSeedHash() {
         long hash = sign * 0x9E3779B97F4A7C15L;
         for (double[] pair : array) {
