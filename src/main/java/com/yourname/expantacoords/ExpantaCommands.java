@@ -21,11 +21,11 @@ public class ExpantaCommands {
             .then(Commands.argument("x", StringArgumentType.string())
                 .then(Commands.argument("z", StringArgumentType.string())
                     .executes(ctx -> {
-                        ServerPlayer player = ctx.getSource().getPlayerOrThrow();
+                        ServerPlayer player = ctx.getSource().getPlayerOrException();
                         ExpantaNum x = ExpantaNum.parse(StringArgumentType.getString(ctx, "x"));
                         ExpantaNum z = ExpantaNum.parse(StringArgumentType.getString(ctx, "z"));
 
-                        PLAYER_COORDS.put(player.getUuid(), new ExpantaNum[]{x, z});
+                        PLAYER_COORDS.put(player.getUUID(), new ExpantaNum[]{x, z});
 
                         player.teleportTo(player.level(), 0.5, player.getY(), 0.5, Set.of(), player.getYRot(), player.getXRot(), false);
 
@@ -37,8 +37,8 @@ public class ExpantaCommands {
 
         dispatcher.register(Commands.literal("whereexp")
             .executes(ctx -> {
-                ServerPlayer player = ctx.getSource().getPlayerOrThrow();
-                ExpantaNum[] pos = PLAYER_COORDS.getOrDefault(player.getUuid(),
+                ServerPlayer player = ctx.getSource().getPlayerOrException();
+                ExpantaNum[] pos = PLAYER_COORDS.getOrDefault(player.getUUID(),
                     new ExpantaNum[]{new ExpantaNum(player.getX()), new ExpantaNum(player.getZ())});
 
                 ctx.getSource().sendSuccess(() -> Component.literal(
