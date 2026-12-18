@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.yourname.expantacoords.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "EntityPositionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
