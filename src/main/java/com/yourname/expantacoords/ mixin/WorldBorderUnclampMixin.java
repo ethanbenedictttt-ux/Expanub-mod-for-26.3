@@ -1,7 +1,6 @@
 package com.yourname.expantacoords.mixin;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.phys.AABB;
@@ -15,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(WorldBorder.class)
 public abstract class WorldBorderUnclampMixin {
     @Inject(method = "getCollisionShape", at = @At("HEAD"), cancellable = true)
-    private void noBorderCollision(Entity entity, CallbackInfoReturnable<VoxelShape> cir) {
+    private void noBorderCollision(CallbackInfoReturnable<VoxelShape> cir) {
         cir.setReturnValue(Shapes.empty());
     }
 
