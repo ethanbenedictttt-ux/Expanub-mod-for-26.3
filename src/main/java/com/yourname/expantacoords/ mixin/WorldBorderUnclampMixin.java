@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -55,11 +54,6 @@ public abstract class WorldBorderUnclampMixin {
     @Inject(method = "getDistanceToBorder(DD)D", at = @At("HEAD"), cancellable = true)
     private void infiniteDistance(double x, double z, CallbackInfoReturnable<Double> cir) {
         cir.setReturnValue(1.0e305);
-    }
-
-    @Inject(method = "clampToBounds(DDD)Lnet/minecraft/world/phys/Vec3;", at = @At("HEAD"), cancellable = true)
-    private void unclampTeleportVec(double x, double y, double z, CallbackInfoReturnable<Vec3> cir) {
-        cir.setReturnValue(new Vec3(x, y, z));
     }
 
     @Inject(method = "clampToBounds(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;", at = @At("HEAD"), cancellable = true)
