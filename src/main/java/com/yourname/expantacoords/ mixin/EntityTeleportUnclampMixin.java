@@ -5,27 +5,17 @@ import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Entity.class)
 public abstract class EntityTeleportUnclampMixin {
     @Shadow private Vec3 position;
 
-    @Redirect(
-        method = "setPosRaw",
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(DDD)D"),
-        require = 0
-    )
-    private double unclampRawMth(double value, double min, double max) {
-        return Double.isFinite(value) ? value : 0.0;
-    }
-
-    @Redirect(
-        method = "setPosRaw",
-        at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(DDD)D"),
-        require = 0
-    )
-    private double unclampRawMath(double value, double min, double max) {
-        return Double.isFinite(value) ? value : 0.0;
+    @Inject(method = "setPos(DDD)V", at = @At("RETURN"))
+    private void forceUnclampedPos(double x, double y, double z, CallbackInfo ci) {
+        if (Double.isFinite(x) && Double.isFinite(z) && (Math.abs(x) >= 2.999998E7 || Math.abs(z) >= 2.999998E7)) {
+            this.position = new Vec3(x, y, z);
+        }
     }
 }
