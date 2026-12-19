@@ -5,7 +5,8 @@
   "mixins": [
     "WorldBorderUnclampMixin",
     "MovementUnclampMixin",
-    "LevelBoundsUnclampMixin"
+    "LevelBoundsUnclampMixin",
+    "EntityTeleportUnclampMixin"
   ],
   "injectors": {
     "defaultRequire": 1
