@@ -24,7 +24,7 @@ public abstract class EntityTeleportUnclampMixin {
         if (Double.isFinite(x) && Double.isFinite(z) && (Math.abs(x) >= 2.999998E7 || Math.abs(z) >= 2.999998E7)) {
             this.position = new Vec3(x, y, z);
             this.blockPosition = BlockPos.containing(x, y, z);
-            this.chunkPosition = new ChunkPos(this.blockPosition);
+            this.chunkPosition = new ChunkPos(this.blockPosition.getX() >> 4, this.blockPosition.getZ() >> 4);
             this.setBoundingBox(this.makeBoundingBox());
         }
     }
