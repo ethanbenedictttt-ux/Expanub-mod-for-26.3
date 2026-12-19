@@ -8,12 +8,24 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(ServerGamePacketListenerImpl.class)
 public abstract class MovementUnclampMixin {
     @Redirect(
-        method = "handleMovePlayer",
+        method = "*",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(DDD)D"),
         require = 0
     )
-    private double unclampMovePacket(double value, double min, double max) {
-        if (min == -3.0E7 && max == 3.0E7) {
+    private double unclampMthServer(double value, double min, double max) {
+        if (min <= -2.9999984E7 && max >= 2.9999984E7) {
+            return Double.isFinite(value) ? value : 0.0;
+        }
+        return Math.max(min, Math.min(max, value));
+    }
+
+    @Redirect(
+        method = "*",
+        at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(DDD)D"),
+        require = 0
+    )
+    private double unclampMathServer(double value, double min, double max) {
+        if (min <= -2.9999984E7 && max >= 2.9999984E7) {
             return Double.isFinite(value) ? value : 0.0;
         }
         return Math.max(min, Math.min(max, value));
